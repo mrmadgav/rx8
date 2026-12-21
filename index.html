@@ -1,22 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./css/style.css" />
+    <meta name="description" content="Interactive Mazda RX-8 Three.js configurator" />
     <title>Mazda RX-8</title>
   </head>
   <body>
-    <div class="scene">
-      <h1 class="mazdaTitle">Mazda RX-8 Style App</h1>
-    </div>
-    <button type="button" class="drive">Drive</button>
-    <script src="./libs/three.min.js"></script>
-    <script type="module" src="https://threejs.org/build/three.module.js"></script>
-    <script src="./libs/GLTFLoader.js"></script>
-    <script src="./libs/dat.gui.min.js"></script>
-    <script src="./libs/OrbitControls.js"></script>
-    <script src="./libs/THREEx.KeyboardState.js"></script>
-    <script src="./app.js"></script>
-
-  </html>
+    <main class="scene" aria-label="Mazda RX-8 configurator">
+      <h1 class="mazda-title">Mazda RX-8 Style App</h1>
+      <div id="loading" class="status" role="status">Loading model…</div>
+      <div id="error" class="status status--error" role="alert" hidden></div>
+      <div class="controls" aria-label="Car controls">
+        <button id="drive-button" type="button" disabled>Drive</button>
+        <button id="exit-drive-button" type="button" hidden>Styling</button>
+        <button id="camera-toggle-button" type="button" hidden>Вид спереди</button>
+        <button id="sound-toggle-button" type="button" hidden aria-label="Toggle engine sound">🔊</button>
+        <button
+          id="rotate-left-button"
+          type="button"
+          disabled
+          aria-label="Rotate counter-clockwise"
+        >
+          ↺
+        </button>
+        <button id="rotate-pause-button" type="button" disabled aria-label="Pause rotation">
+          Pause
+        </button>
+        <button id="rotate-right-button" type="button" disabled aria-label="Rotate clockwise">
+          ↻
+        </button>
+        <span id="help" hidden>WASD to drive · Z to reset · Esc to stop</span>
+        <span id="telemetry" hidden>0 km/h · 1 · 900 rpm</span>
+        <aside id="speedometer" class="speedometer" hidden aria-label="Speedometer">
+          <div class="speedometer__needle" id="speedometer-needle"></div>
+          <div class="speedometer__center"></div>
+          <div class="speedometer__value"><strong id="speed-value">0</strong><span>km/h</span></div>
+          <div class="speedometer__gear"><small>AT</small><strong id="gear-value">1</strong></div>
+          <div class="speedometer__rpm" id="rpm-value">900 rpm</div>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

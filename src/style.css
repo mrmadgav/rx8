@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow: hidden;
+  font-family: sans-serif;
+  background: #111 url('/env_textures/back1.1.jpg') center / cover no-repeat;
+}
+.scene {
+  position: fixed;
+  inset: 0;
+}
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.mazda-title,
+.status,
+.controls {
+  position: relative;
+  z-index: 2;
+}
+.mazda-title {
+  margin: 0;
+  padding-top: 1rem;
+  text-align: center;
+  color: rgb(255 255 255 / 75%);
+  text-shadow: 0 5px 10px #000;
+}
+.status {
+  margin: 1rem auto;
+  width: fit-content;
+  color: white;
+  text-shadow: 0 2px 5px #000;
+}
+.status--error {
+  padding: 1rem;
+  background: rgb(120 0 0 / 85%);
+  border-radius: 0.4rem;
+}
+
+.controls {
+  position: absolute;
+  left: 2rem;
+  bottom: 2rem;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: min(72rem, calc(100vw - 4rem));
+}
+button {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.4rem;
+  color: white;
+  background: #5e0f0f;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.controls button[aria-label] {
+  width: 2.7rem;
+  padding: 0.7rem 0;
+  font-size: 1.3rem;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+#drive-button {
+  width: 160px;
+  min-height: 80px;
+  font-size: 1.4rem;
+}
+#help {
+  margin-left: 0.25rem;
+  color: white;
+  white-space: nowrap;
+  text-shadow: 0 2px 5px #000;
+}
+
+#camera-toggle-button {
+  min-width: 9rem;
+}
+
+#rotate-pause-button {
+  min-width: 4.8rem;
+}
+
+#rotate-left-button,
+#rotate-pause-button,
+#rotate-right-button {
+  display: none;
+}
+
+#telemetry {
+  margin-left: 0.25rem;
+  min-width: 12rem;
+  white-space: nowrap;
+  color: white;
+  text-shadow: 0 2px 5px #000;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedometer {
+  position: fixed;
+  right: 2rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  width: 190px;
+  height: 190px;
+  overflow: hidden;
+  border: 4px solid rgb(210 210 210 / 75%);
+  border-radius: 50%;
+  color: #f4f4f4;
+  background: radial-gradient(circle at 50% 54%, #373737 0 34%, #171717 35% 100%);
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 35%), 0 8px 24px rgb(0 0 0 / 55%);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 5px #000;
+}
+.speedometer::before {
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed rgb(255 255 255 / 40%);
+  border-radius: 50%;
+  content: '';
+}
+.speedometer__needle {
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 50%;
+  width: 4px;
+  height: 70px;
+  border-radius: 4px;
+  background: #d8322f;
+  transform: rotate(var(--needle-angle, -125deg));
+  transform-origin: 50% 100%;
+  transition: transform 120ms linear;
+}
+.speedometer__center {
+  position: absolute;
+  left: calc(50% - 7px);
+  bottom: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ddd;
+  border-radius: 50%;
+  background: #d8322f;
+}
+.speedometer__value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.speedometer__value strong { font-size: 2.6rem; line-height: 1; }
+.speedometer__value span { color: #bbb; font-size: 0.75rem; }
+.speedometer__gear {
+  position: absolute;
+  left: 21px;
+  bottom: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #d8322f;
+}
+.speedometer__gear strong { font-size: 1.7rem; line-height: 1; }
+.speedometer__rpm { position: absolute; right: 19px; bottom: 43px; color: #bbb; font-size: 0.7rem; }

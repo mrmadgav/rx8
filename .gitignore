@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vscode/
+.chrome-debug/
+.tools/
+rx8-check.png
