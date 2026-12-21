@@ -90,7 +90,7 @@ export function createEngineAudio() {
     skidSource.start();
     skidTone.start();
     skidClipLoading = true;
-    fetch('/audio/tire-squeal.mp3')
+    fetch(`${import.meta.env.BASE_URL}audio/tire-squeal.mp3`)
       .then((response) => response.arrayBuffer())
       .then((data) => context.decodeAudioData(data))
       .then((buffer) => {

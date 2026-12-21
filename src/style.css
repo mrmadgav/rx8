@@ -7,7 +7,7 @@ body {
   min-height: 100%;
   overflow: hidden;
   font-family: sans-serif;
-  background: #111 url('/env_textures/back1.1.jpg') center / cover no-repeat;
+  background: #111 url('../env_textures/back1.1.jpg') center / cover no-repeat;
 }
 .scene {
   position: fixed;

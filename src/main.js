@@ -7,7 +7,8 @@ import { createEngineAudio } from './audio.js';
 import { createUI } from './ui.js';
 import './style.css';
 
-const MODEL_URL = '/mazda_rx8/rx8_simulator.gltf';
+const ASSET_BASE = import.meta.env.BASE_URL;
+const MODEL_URL = `${ASSET_BASE}mazda_rx8/rx8_simulator.gltf`;
 const ui = createUI();
 const controls = createControls();
 const engineAudio = createEngineAudio();
@@ -146,7 +147,7 @@ function createDriveEnvironment() {
   ];
   const centerline = new THREE.CatmullRomCurve3(trackPoints, true, 'centripetal');
   driveTrackSamples = centerline.getPoints(TRACK_SAMPLE_COUNT);
-  const texture = new THREE.TextureLoader().load('/env_textures/road.jpg');
+  const texture = new THREE.TextureLoader().load(`${ASSET_BASE}env_textures/road.jpg`);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
   texture.repeat.set(1, 1);
@@ -167,12 +168,12 @@ function createDriveEnvironment() {
   scene.background = new THREE.Color(0x151515);
   new THREE.CubeTextureLoader().load(
     [
-      '/env_textures/webGLpan/posx.png',
-      '/env_textures/webGLpan/negx.png',
-      '/env_textures/webGLpan/posy.png',
-      '/env_textures/webGLpan/negy.png',
-      '/env_textures/webGLpan/posz.png',
-      '/env_textures/webGLpan/negz.png',
+      `${ASSET_BASE}env_textures/webGLpan/posx.png`,
+      `${ASSET_BASE}env_textures/webGLpan/negx.png`,
+      `${ASSET_BASE}env_textures/webGLpan/posy.png`,
+      `${ASSET_BASE}env_textures/webGLpan/negy.png`,
+      `${ASSET_BASE}env_textures/webGLpan/posz.png`,
+      `${ASSET_BASE}env_textures/webGLpan/negz.png`,
     ],
     (skybox) => {
       scene.background = skybox;

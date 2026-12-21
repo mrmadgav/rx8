@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({
-  plugins: [],
-});
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/rx8/' : '/',
+}));

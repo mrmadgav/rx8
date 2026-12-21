@@ -1,5 +1,7 @@
 # Mazda RX-8 interactive configurator
 
+**Live Demo:** [Запустить приложение на GitHub Pages](https://mrmadgav.github.io/rx8/)
+
 Интерактивная Three.js-сцена с моделью Mazda RX-8, настройкой цвета и режимом вождения.
 
 ## Запуск
